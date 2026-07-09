@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Twitch RU Chat Translator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Twitch RU Chat Translator</h1>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="enabled" />
+      <span>Enabled</span>
+    </label>
+
+    <label for="targetLang">Translate to</label>
+    <select id="targetLang">
+      <option value="EN-US">English (US)</option>
+      <option value="EN-GB">English (UK)</option>
+      <option value="DE">German</option>
+      <option value="FR">French</option>
+      <option value="ES">Spanish</option>
+    </select>
+
+    <button id="save">Save</button>
+    <p id="status"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
