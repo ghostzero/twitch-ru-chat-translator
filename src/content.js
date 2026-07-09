@@ -53,14 +53,15 @@ function sendBatch(batch) {
   // If the extension was reloaded/updated (e.g. during development, or a
   // Chrome auto-update) while this tab's content script was still running,
   // its connection to the extension is permanently dead until the page is
-  // reloaded — chrome.runtime.sendMessage throws synchronously in that case
-  // rather than going through the callback's chrome.runtime.lastError.
-  if (!chrome.runtime?.id) {
-    stop();
-    return;
-  }
-
+  // reloaded. Merely *accessing* chrome.runtime.id can throw synchronously
+  // in that state (not just calling sendMessage), so the check itself has
+  // to be inside the try — a guard placed before the try isn't protected.
   try {
+    if (!chrome.runtime?.id) {
+      stop();
+      return;
+    }
+
     chrome.runtime.sendMessage({ type: 'TRANSLATE_BATCH', texts: batch.map((b) => b.text) }, (response) => {
       if (chrome.runtime.lastError || !response) return;
 
