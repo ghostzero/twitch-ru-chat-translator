@@ -1,13 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Twitch RU Chat Translator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Automatically translates Russian Twitch chat messages into English (or another language) inline.",
   "permissions": ["storage"],
   "host_permissions": [
     "https://www.twitch.tv/*",
     "https://ghostzero.de/*"
   ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "background": {
     "service_worker": "src/background.js"
   },
@@ -21,6 +27,12 @@
   ],
   "action": {
     "default_popup": "src/popup.html",
-    "default_title": "Twitch RU Chat Translator"
+    "default_title": "Twitch RU Chat Translator",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   }
 }
